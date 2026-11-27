@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/node_modules/*
 /.pnp
 .pnp.*
 .yarn/*
@@ -46,3 +47,12 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# pycache
+*__pycache__
+
+# venv
+*venv
+
+# npm
+*/node_modules
