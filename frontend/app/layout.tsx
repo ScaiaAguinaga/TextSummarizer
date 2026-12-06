@@ -6,12 +6,28 @@ export const metadata: Metadata = {
   description: "AI Powered Text Summary Web App",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              const savedTheme = localStorage.getItem("theme");
+
+              if (savedTheme === "dark") {
+                document.documentElement.dataset.theme = "dark";
+              }
+            `,
+          }}
+        />
+      </head>
+
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }

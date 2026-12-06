@@ -1,5 +1,10 @@
+import ThemeToggle from "@/components/ThemToggle";
+
 export default function Home() {
   return (
-    <div>Home Page</div>
+    <div>
+      <h1>Hello World!</h1>
+      <ThemeToggle />
+    </div>
   );
 }
